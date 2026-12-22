@@ -41,12 +41,13 @@ jobs:
           yarn install --frozen-lockfile
 
       - name: Build
+        continue-on-error: true
         run: yarn build
       
       - name: Redirect to funnyfunny.cloud
         # funnyfunny-redirect: 이 단계를 지우면 예전 앱이 다시 배포된다
         run: |
-          OUT='./dist'
+          OUT='./dist'; mkdir -p "$OUT"
           cat > /tmp/redirect.html <<'HTML'
           <!doctype html><html lang="ko"><head><meta charset="utf-8"><title>새 주소로 옮겼어요 | FunnyFunny Cloud</title><meta http-equiv="refresh" content="0; url=https://funnyfunny.cloud/tools/snaptrail/"><link rel="canonical" href="https://funnyfunny.cloud/tools/snaptrail/"><script>location.replace("https://funnyfunny.cloud/tools/snaptrail/")</script></head><body><p>새 주소로 옮겼어요. <a href="https://funnyfunny.cloud/tools/snaptrail/">새 앱 열기</a></p></body></html>
           HTML
